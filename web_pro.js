@@ -145,3 +145,13 @@ window.addEventListener("DOMContentLoaded", () => {
   </div>`;
   document.body.appendChild(mod);
 });
+
+// Ocultar "+ Agregar Dispositivo/Pieza" si no hay sesión Admin activa
+setInterval(() => {
+  const admAbierto = document.getElementById("rcExcelAdm")?.style.display === "block";
+  document.querySelectorAll("button").forEach(b => {
+    if ((b.textContent || "").includes("Agregar Dispositivo/Pieza")) {
+      b.style.display = admAbierto ? "inline-flex" : "none";
+    }
+  });
+}, 300);
