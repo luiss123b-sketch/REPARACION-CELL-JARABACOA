@@ -146,12 +146,19 @@ window.addEventListener("DOMContentLoaded", () => {
   document.body.appendChild(mod);
 });
 
-// Ocultar "+ Agregar Dispositivo/Pieza" si no hay sesión Admin activa
-setInterval(() => {
-  const admAbierto = document.getElementById("rcExcelAdm")?.style.display === "block";
-  document.querySelectorAll("button").forEach(b => {
-    if ((b.textContent || "").includes("Agregar Dispositivo/Pieza")) {
-      b.style.display = admAbierto ? "inline-flex" : "none";
-    }
-  });
-}, 300);
+(function(){
+  const st = document.createElement("style");
+  st.id = "hide-add-public";
+  st.textContent = "button[onclick*='openAddModal'], button[onclick*='rcAdd'], #btnAddPub, .btn-add-pub { display: none !important; }";
+  document.head.appendChild(st);
+  setInterval(() => {
+    const adm = document.getElementById("rcExcelAdm");
+    const abierto = adm && adm.offsetParent !== null;
+    st.disabled = !!abierto;
+    document.querySelectorAll("button").forEach(b => {
+      if ((b.innerText || "").includes("Agregar Dispositivo")) {
+        b.style.setProperty("display", abierto ? "inline-flex" : "none", "important");
+      }
+    });
+  }, 200);
+})();
